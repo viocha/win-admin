@@ -5,8 +5,6 @@ import {
   ChevronRightIcon,
   CopyPlusIcon,
   FileDownIcon,
-  FolderIcon,
-  FolderOpenIcon,
   FolderPlusIcon,
   HistoryIcon,
   LoaderCircleIcon,
@@ -854,13 +852,12 @@ function TaskTree({
           <div key={folder.path}>
             <ContextMenu>
               <ContextMenuTrigger
-                className="flex h-8 w-full min-w-0 cursor-pointer items-center gap-1.5 border-b px-2.5 text-left text-sm hover:bg-muted/50"
+                className="flex h-8 w-full min-w-0 cursor-pointer items-center gap-1.5 border-b px-2.5 text-left text-sm select-none hover:bg-muted/50"
                 style={{ paddingLeft: `${depth * 16 + 10}px` }}
                 onClick={() => onFolderToggle(folder.path)}
                 aria-expanded={expanded}
               >
-                <ChevronRightIcon className={`size-3.5 shrink-0 transition-transform ${expanded ? "rotate-90" : ""}`} />
-                {expanded ? <FolderOpenIcon className="size-3.5 shrink-0" /> : <FolderIcon className="size-3.5 shrink-0" />}
+                <ChevronRightIcon className={`size-3.5 shrink-0 ${expanded ? "rotate-90" : ""}`} />
                 <TruncatedText value={folder.name} className="flex-1 font-medium" />
                 <span className="shrink-0 text-xs text-muted-foreground">{countDirectChildren(folder)}</span>
               </ContextMenuTrigger>
